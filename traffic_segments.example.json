@@ -1,0 +1,25 @@
+{
+  "segments": [
+    {
+      "route": "RN 22",
+      "name": "Neuquén — San Patricio del Chañar",
+      "origin": {"latitude": -38.9516, "longitude": -68.0591},
+      "destination": {"latitude": -38.181, "longitude": -68.303},
+      "enabled": false
+    },
+    {
+      "route": "RN 7",
+      "name": "Añelo — Rincón de los Sauces",
+      "origin": {"latitude": -38.354, "longitude": -68.789},
+      "destination": {"latitude": -37.393, "longitude": -68.924},
+      "enabled": false
+    },
+    {
+      "route": "RN 151",
+      "name": "Rincón de los Sauces — Cutral Co",
+      "origin": {"latitude": -37.393, "longitude": -68.924},
+      "destination": {"latitude": -38.934, "longitude": -69.229},
+      "enabled": false
+    }
+  ]
+}

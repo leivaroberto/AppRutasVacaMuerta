@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "name": "Fuente oficial a completar",
+      "url": "https://ejemplo.gob.ar/estado-rutas",
+      "format": "html",
+      "routes": ["RN 7", "RN 22", "RN 151", "RP 7", "RP 8", "RP 17"],
+      "locations": ["Añelo", "San Patricio del Chañar"],
+      "selector": ".estado-ruta",
+      "enabled": false
+    },
+    {
+      "name": "Medio local a configurar — no oficial",
+      "type": "news",
+      "url": "https://ejemplo.com.ar/rutas",
+      "format": "html",
+      "routes": ["RN 7", "RN 22", "RN 151", "RP 7", "RP 8", "RP 17"],
+      "locations": ["Añelo", "San Patricio del Chañar"],
+      "article_selector": "article",
+      "date_selector": "time[datetime]",
+      "link_selector": "a[href]",
+      "max_age_hours": 24,
+      "enabled": false
+    }
+  ]
+}

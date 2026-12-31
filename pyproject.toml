@@ -1,0 +1,9 @@
+[project]
+name = "alertas-rutas-vaca-muerta"
+version = "0.1.0"
+description = "Alertas matutinas de rutas y clima para Vaca Muerta"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

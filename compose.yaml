@@ -1,0 +1,14 @@
+services:
+  rutas-bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ROUTE_SOURCES_FILE: /app/route_sources.json
+      TOMTOM_SEGMENTS_FILE: /app/traffic_segments.json
+      CROWD_REPORTS_DB: /app/data/crowd_reports.db
+    volumes:
+      - ./route_sources.json:/app/route_sources.json:ro
+      - ./traffic_segments.json:/app/traffic_segments.json:ro
+      - ./data:/app/data
