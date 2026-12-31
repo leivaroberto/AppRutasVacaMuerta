@@ -239,9 +239,10 @@ La base de reportes se persiste en `data/crowd_reports.db`.
 
 ## Despliegue en Render
 
-El proyecto incluye un Blueprint en `render.yaml` que crea un **Background
-Worker** Docker. No se debe desplegar como Web Service: el proceso permanece
-activo para ejecutar los horarios programados y escuchar los comandos del bot.
+El proyecto incluye un Blueprint en `render.yaml` que crea un **Web Service
+Docker gratuito**. Render exige que ese servicio responda por HTTP, por lo que
+el scheduler incluye un endpoint de salud en `/` mientras sigue ejecutando las
+tareas y escuchando Telegram.
 
 1. Subir el proyecto a un repositorio Git accesible por Render.
 2. En Render, seleccionar **New > Blueprint** y conectar ese repositorio.
@@ -254,10 +255,12 @@ activo para ejecutar los horarios programados y escuchar los comandos del bot.
 6. Aplicar el Blueprint y comprobar que los logs muestren:
    `Programados reportes diarios a las 05:30 y 16:30`.
 
-El Blueprint usa un disco persistente montado en `/var/data`, por lo que los
-reportes de choferes y el estado de actualizaciones de Telegram sobreviven a
-los despliegues. Render configura por defecto el plan mínimo de Worker
-`0.5c-512mb`; tanto el Worker como el disco son recursos de pago.
+El plan gratuito **no incluye un disco persistente**: la base de reportes en
+`/tmp/crowd_reports.db` puede perderse cuando Render reinicia o despliega el
+servicio. Además, Render puede suspender servicios gratuitos por inactividad.
+Mientras el servicio esté suspendido, no se ejecutarán los horarios ni se
+recibirán comandos de Telegram. Si se necesita funcionamiento continuo y
+persistencia, hay que usar un plan de pago o una plataforma con workers gratuitos.
 
 El archivo de ejemplo incluido en la imagen mantiene deshabilitadas las fuentes
 viales no verificadas. Para habilitar fuentes oficiales, cree en Render un
