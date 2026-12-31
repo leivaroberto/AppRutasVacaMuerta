@@ -237,6 +237,35 @@ docker compose up -d --build
 
 La base de reportes se persiste en `data/crowd_reports.db`.
 
+## Despliegue en Render
+
+El proyecto incluye un Blueprint en `render.yaml` que crea un **Background
+Worker** Docker. No se debe desplegar como Web Service: el proceso permanece
+activo para ejecutar los horarios programados y escuchar los comandos del bot.
+
+1. Subir el proyecto a un repositorio Git accesible por Render.
+2. En Render, seleccionar **New > Blueprint** y conectar ese repositorio.
+3. Confirmar la creación de `alertas-rutas-vaca-muerta`.
+4. Completar los secretos que solicita el Blueprint:
+   - `TELEGRAM_BOT_TOKEN`
+   - `TELEGRAM_CHAT_IDS`, con los IDs separados por comas
+5. Si se usa TomTom, agregar `TOMTOM_API_KEY` en la sección de variables de
+   entorno del servicio.
+6. Aplicar el Blueprint y comprobar que los logs muestren:
+   `Programados reportes diarios a las 05:30 y 16:30`.
+
+El Blueprint usa un disco persistente montado en `/var/data`, por lo que los
+reportes de choferes y el estado de actualizaciones de Telegram sobreviven a
+los despliegues. Render configura por defecto el plan mínimo de Worker
+`0.5c-512mb`; tanto el Worker como el disco son recursos de pago.
+
+El archivo de ejemplo incluido en la imagen mantiene deshabilitadas las fuentes
+viales no verificadas. Para habilitar fuentes oficiales, cree en Render un
+Secret File llamado `route_sources.json` con el contenido real y cambie
+`ROUTE_SOURCES_FILE` a `/etc/secrets/route_sources.json`. Si usa TomTom,
+también puede crear `traffic_segments.json` y cambiar
+`TOMTOM_SEGMENTS_FILE` a `/etc/secrets/traffic_segments.json`.
+
 ## Probar
 
 ```powershell

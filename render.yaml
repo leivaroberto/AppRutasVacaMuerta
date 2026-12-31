@@ -1,0 +1,28 @@
+services:
+  - type: worker
+    name: alertas-rutas-vaca-muerta
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: commit
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_IDS
+        sync: false
+      - key: TIMEZONE
+        value: America/Argentina/Salta
+      - key: ROUTE_SOURCES_FILE
+        value: /app/route_sources.example.json
+      - key: REQUEST_TIMEOUT_SECONDS
+        value: "20"
+      - key: CROWD_REPORTS_DB
+        value: /var/data/crowd_reports.db
+      - key: CROWD_REPORT_MAX_AGE_HOURS
+        value: "18"
+      - key: TOMTOM_SEGMENTS_FILE
+        value: /app/traffic_segments.example.json
+    disk:
+      name: bot-data
+      mountPath: /var/data
+      sizeGB: 1
